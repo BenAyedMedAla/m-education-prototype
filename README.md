@@ -78,6 +78,8 @@ python eval/send_to_make.py --lead L06      # envoie un lead au webhook Make (MA
 ## Intégration Make
 Le module Gemini natif de Make renvoyait un objet vide avec son champ de schéma déprécié. Make appelle donc directement l'API REST Gemini avec un module HTTP. Le corps de la requête (`gemini_request_body`) est préparé par `eval/send_to_make.py` à l'identique de l'éval : prompt système, message, `responseSchema` et réflexion minimale. Un appel réel avec ce corps a été vérifié : la réponse est un JSON valide qui respecte le schéma.
 
+Scénario Make importable : [`docs/make_blueprint.json`](docs/make_blueprint.json) (Scenarios → ⋮ → Import Blueprint ; il faudra recréer les connexions Gemini et HubSpot).
+
 ## Limites connues
 - **Table code postal** : c'est une approximation à l'arrondissement. En production, il faudrait géocoder l'adresse (API Adresse, BAN) et calculer la distance réelle.
 - **Règle TPS** (enfant de 2 ans) : c'est une hypothèse, à confirmer avec M Education.
