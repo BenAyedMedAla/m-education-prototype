@@ -31,7 +31,7 @@ Règles déterministes, 2e passe
    niveau recalculé si une autre rentrée est mentionnée · priorité · action suivante · date de relance
    │
    ▼
-HubSpot : mise à jour du contact + tâche + brouillon à valider (aucun envoi automatique)
+HubSpot : mise à jour du contact + note contenant le brouillon à valider (aucun envoi automatique)
 ```
 
 ## Choix d'architecture
@@ -52,6 +52,8 @@ Run de référence : [`docs/eval_17_cas.json`](docs/eval_17_cas.json), sur gemin
 | Latence médiane / max | **1,7 s** / 2,0 s |
 | Contrôles automatiques de l'email (prix, promesse de place, classe, marque, longueur, Chantilly 2027…) | tous passés, sauf 1 faux positif (« by phone » cité dans une étape de la fiche) |
 
+Rapport détaillé (précision par champ, contrôles des emails, fiabilité, cas couverts) : [`docs/rapport_evaluation.pdf`](docs/rapport_evaluation.pdf).
+
 **Fiabilité** (`eval/run_eval.py`) :
 - **Délai maximal** : 30 s par requête (`GEMINI_TIMEOUT_S`). Au-delà, la requête est traitée comme une erreur temporaire.
 - **Réessais** : sur les erreurs 429, 500, 503, 504 et sur les délais dépassés, jusqu'à 4 réessais (10, 20, 40, puis 80 s d'attente).
@@ -60,7 +62,16 @@ Run de référence : [`docs/eval_17_cas.json`](docs/eval_17_cas.json), sur gemin
 - Les erreurs d'infrastructure sont exclues de la précision et comptées à part.
 
 ## Captures
-Les captures d'écran sont dans [`docs/captures/`](docs/captures/) : scénario Make, contact et tâche HubSpot, brouillon d'email.
+Toutes les données affichées sont fictives (leads du jeu de test).
+
+![Scénario Make](docs/captures/1_scenario_make.png)
+*Scénario Make : webhook → appel REST Gemini → Parse JSON → contact HubSpot → note (seulement si un brouillon existe).*
+
+![Contacts HubSpot avec priorité](docs/captures/2_hubspot_priorites.png)
+*Contacts HubSpot enrichis par l'agent : priorité du lead, langue, école suggérée et résumé IA.*
+
+![Fiche contact et note](docs/captures/3_fiche_note.png)
+*Fiche d'un contact : la note « Brouillon à relire avant envoi » contient l'email préparé par l'agent.*
 
 ## Lancer le projet
 ```bash
@@ -91,4 +102,5 @@ Scénario Make importable : [`docs/make_blueprint.json`](docs/make_blueprint.jso
 1. **Gestion des places** : l'agent ignore les places disponibles. Paris 11 est par exemple annoncée complète pour septembre 2027, mais il propose quand même une réunion. Il faudra brancher une source de disponibilités par école et par rentrée.
 2. **Recalcul du niveau dans Make** : porter `finaliser()` (niveau recalculé selon la rentrée mentionnée, priorité, action suivante, date de relance) dans un module Code de Make, après l'appel à Gemini.
 3. **Validation de la sortie** dans Make avant l'écriture dans HubSpot, avec un renvoi vers un humain en cas d'anomalie.
-4. **Évaluation sur de vraies demandes**, anonymisées, avec plusieurs runs pour mesurer la stabilité (`--repeat 3`).
+4. **Tâche HubSpot** : créer, en plus de la note, une tâche assignée à l'équipe à partir de `action_suivante` (rappel sous 24 h, envoi des dates de réunion, relance à `date_relance_suggeree`…).
+5. **Évaluation sur de vraies demandes**, anonymisées, avec plusieurs runs pour mesurer la stabilité (`--repeat 3`).
