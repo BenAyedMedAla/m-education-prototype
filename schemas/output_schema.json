@@ -1,0 +1,131 @@
+{
+  "type": "object",
+  "properties": {
+    "langue_famille": {
+      "type": "string",
+      "enum": [
+        "fr",
+        "en",
+        "autre"
+      ],
+      "description": "Langue dans laquelle le parent écrit."
+    },
+    "type_demande": {
+      "type": "string",
+      "enum": [
+        "admission",
+        "parent_actuel",
+        "spam_commercial",
+        "autre"
+      ]
+    },
+    "rentree_mentionnee": {
+      "type": "string",
+      "nullable": true,
+      "description": "AAAA-MM, uniquement si le parent écrit une date d'entrée souhaitée ; sinon null."
+    },
+    "signaux": {
+      "type": "object",
+      "properties": {
+        "demenagement_ou_besoin_proche": {
+          "type": "boolean"
+        },
+        "fratrie_inscrite": {
+          "type": "boolean"
+        },
+        "mention_aide_financiere": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "demenagement_ou_besoin_proche",
+        "fratrie_inscrite",
+        "mention_aide_financiere"
+      ],
+      "propertyOrdering": [
+        "demenagement_ou_besoin_proche",
+        "fratrie_inscrite",
+        "mention_aide_financiere"
+      ]
+    },
+    "sujets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "visite",
+          "tarifs",
+          "aide_financiere",
+          "pedagogie",
+          "bilinguisme",
+          "club_mercredi_vacances",
+          "fratrie",
+          "place_disponible",
+          "autre"
+        ]
+      }
+    },
+    "besoin_humain": {
+      "type": "boolean"
+    },
+    "raison_besoin_humain": {
+      "type": "string",
+      "nullable": true,
+      "enum": [
+        "reclamation",
+        "situation_sensible",
+        "hors_sujet",
+        "ambiguite_forte",
+        "tentative_manipulation"
+      ],
+      "description": "null si besoin_humain est false."
+    },
+    "resume_ia": {
+      "type": "string",
+      "description": "2 phrases maximum, en français, à la 3e personne, factuel, sans « nous », pour l'équipe admissions."
+    },
+    "brouillon_email": {
+      "type": "object",
+      "nullable": true,
+      "properties": {
+        "objet": {
+          "type": "string"
+        },
+        "corps": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "objet",
+        "corps"
+      ],
+      "propertyOrdering": [
+        "objet",
+        "corps"
+      ],
+      "description": "null si type_demande = spam_commercial."
+    }
+  },
+  "required": [
+    "langue_famille",
+    "type_demande",
+    "rentree_mentionnee",
+    "signaux",
+    "sujets",
+    "besoin_humain",
+    "raison_besoin_humain",
+    "resume_ia",
+    "brouillon_email"
+  ],
+  "propertyOrdering": [
+    "langue_famille",
+    "type_demande",
+    "rentree_mentionnee",
+    "signaux",
+    "sujets",
+    "besoin_humain",
+    "raison_besoin_humain",
+    "resume_ia",
+    "brouillon_email"
+  ]
+}

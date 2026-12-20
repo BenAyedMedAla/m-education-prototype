@@ -1,0 +1,60 @@
+[
+  {"id": "paris_5", "nom": "école M Paris 5", "ville": "Paris",
+   "adresse": "247 rue Saint-Jacques, 75005 Paris",
+   "tranche_age": "2 classes : la Communauté Enfantine (2-3 ans) et la Maison des Enfants (3-6 ans)",
+   "pedagogie": "100 % Montessori",
+   "source_url": "https://www.ecolem.fr/paris-5"},
+
+  {"id": "paris_11", "nom": "école M Paris 11", "ville": "Paris",
+   "adresse": "3 cité de la Roquette, 75011 Paris",
+   "tranche_age": "2 classes multi-niveaux : 2-4 ans et 4-6 ans",
+   "pedagogie": "pédagogies actives",
+   "source_url": "https://www.ecolem.fr/paris-11"},
+
+  {"id": "paris_13", "nom": "école M Paris 13", "ville": "Paris",
+   "adresse": "8 rue Pierre Gourdault, 75013 Paris",
+   "adresse_source_url": "https://www.ecolem.fr/paris-13",
+   "tranche_age": "1 classe multi-niveaux de 2 à 5 ans pour l'instant ; une deuxième classe ouvrira à terme pour accueillir les enfants jusqu'à 6 ans",
+   "pedagogie": "pédagogies actives",
+   "source_url": "https://www.ecolem.fr/paris-13",
+   "note_source": "La page de synthèse /ecoles-maternelles-bilingues annonce « 100% Montessori bilingue (2-6 ans) », mais la page de l'école décrit des « méthodes pédagogiques actives » et une classe 2-5 ans. La page de l'école est retenue ; à confirmer avec M Education."},
+
+  {"id": "paris_14", "nom": "école M Paris 14", "ville": "Paris",
+   "adresse": "43 rue Maurice Ripoche, 75014 Paris",
+   "tranche_age": "2 classes : la Communauté Enfantine (2-3 ans) et la Maison des Enfants (3-6 ans)",
+   "pedagogie": "100 % Montessori",
+   "source_url": "https://www.ecolem.fr/paris-14"},
+
+  {"id": "paris_15", "nom": "école M Paris 15", "ville": "Paris",
+   "adresse": "5 rue André Lefebvre, 75015 Paris",
+   "tranche_age": "classes multi-niveaux : 2-3 ans, 3-5 ans et 4-6 ans",
+   "pedagogie": "pédagogies actives",
+   "source_url": "https://www.ecolem.fr/paris-15",
+   "note_source": "La page de l'école annonce « 4 classes » mais ne liste que 3 tranches ; la page de synthèse indique « 3 classes (2-3 ans, 3-4 ans et 4-6 ans) ». À confirmer."},
+
+  {"id": "paris_19", "nom": "école M Paris 19", "ville": "Paris",
+   "adresse": "48 allée Darius Milhaud, 75019 Paris",
+   "tranche_age": "2 classes multi-niveaux : 2-4 ans et 4-6 ans",
+   "pedagogie": "pédagogies actives",
+   "source_url": "https://www.ecolem.fr/paris-19",
+   "note_source": "La page de synthèse indique « 2-3 ans et 3-6 ans ». Page de l'école retenue ; à confirmer."},
+
+  {"id": "paris_20", "nom": "école M Paris 20", "ville": "Paris",
+   "adresse": "45 rue de la Cour des Noues, 75020 Paris",
+   "tranche_age": "2 classes : 2-4 ans et 4-6 ans",
+   "pedagogie": "pédagogies actives",
+   "source_url": "https://www.ecolem.fr/paris-20"},
+
+  {"id": "clichy", "nom": "école M Clichy-Levallois", "ville": "Clichy",
+   "adresse": "31 rue Castères, 92110 Clichy",
+   "tranche_age": "3 classes : 2-4 ans, 4-5 ans et 4-6 ans",
+   "pedagogie": "pédagogies actives",
+   "source_url": "https://www.ecolem.fr/clichy",
+   "note_source": "La page de synthèse indique « 2-3 ans, 3-4 ans et 4-5 ans » ; le site écrit « rue Castérès ». À confirmer."},
+
+  {"id": "chantilly", "nom": "école M Chantilly", "ville": "Chantilly",
+   "adresse": null, "ouverture": "2027-09",
+   "tranche_age": "2 classes : 2-4 ans et 4-6 ans",
+   "pedagogie": "pédagogies actives",
+   "source_url": "https://www.ecolem.fr/chantilly"}
+]
