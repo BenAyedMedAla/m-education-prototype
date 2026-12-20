@@ -6,7 +6,7 @@
             "module": "gateway:CustomWebHook",
             "version": 1,
             "parameters": {
-                "hook": 4328832,
+                "hook": null,
                 "maxResults": 20
             },
             "mapper": {},
@@ -402,7 +402,7 @@
             "module": "gemini-ai:makeApiCall",
             "version": 1,
             "parameters": {
-                "__IMTCONN__": 14139085
+                "__IMTCONN__": null
             },
             "filter": null,
             "mapper": {
@@ -432,7 +432,7 @@
                 "restore": {
                     "parameters": {
                         "__IMTCONN__": {
-                            "label": "Ala's Gemini AI connection",
+                            "label": "Gemini AI connection",
                             "data": {
                                 "scoped": "true",
                                 "connection": "gemini-ai-q9zyjp"
@@ -571,7 +571,7 @@
             "module": "hubspotcrm:upsertAContact",
             "version": 2,
             "parameters": {
-                "__IMTCONN__": 14129086
+                "__IMTCONN__": null
             },
             "mapper": {
                 "_method": "compact",
@@ -632,7 +632,7 @@
                 "restore": {
                     "parameters": {
                         "__IMTCONN__": {
-                            "label": "Ala's HubSpot CRM connectionalabenayed214@gmail.com",
+                            "label": "HubSpot CRM connection",
                             "data": {
                                 "scoped": "true",
                                 "connection": "hubspotcrm"
@@ -2935,7 +2935,7 @@
             "module": "hubspotcrm:createANote",
             "version": 2,
             "parameters": {
-                "__IMTCONN__": 14129086
+                "__IMTCONN__": null
             },
             "filter": {
                 "name": "Brouillon présent",
@@ -2976,7 +2976,7 @@
                 "restore": {
                     "parameters": {
                         "__IMTCONN__": {
-                            "label": "Ala's HubSpot CRM connectionalabenayed214@gmail.com",
+                            "label": "HubSpot CRM connection",
                             "data": {
                                 "scoped": "true",
                                 "connection": "hubspotcrm"
